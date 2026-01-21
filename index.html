@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant POS - Billing</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">₹</div>
+          <div>
+            <div>Restaurant POS</div>
+            <div class="muted" style="font-size:12px">Offline billing + monthly reports</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="active" href="./index.html">POS</a>
+          <a href="./menu.html">Manage Menu</a>
+          <a href="./reports.html">Reports</a>
+        </nav>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Menu</div>
+              <div class="panel-sub">Click an item to add it to the cart</div>
+            </div>
+            <div style="width: 320px; max-width: 100%">
+              <input id="menuSearch" class="input" placeholder="Search menu (e.g., dosai)" />
+            </div>
+          </div>
+          <div class="panel-body">
+            <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+            <div class="note">
+              Tip: Use <b>Manage Menu</b> to change prices and images.
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Cart</div>
+              <div id="cartSub" class="panel-sub">0 items</div>
+            </div>
+            <button id="clearCartBtn" class="btn danger small">Clear</button>
+          </div>
+          <div class="panel-body">
+            <div style="overflow:auto">
+              <table class="table" aria-label="Cart items">
+                <thead>
+                  <tr>
+                    <th style="width:42%">Item</th>
+                    <th style="width:22%">Qty</th>
+                    <th style="width:18%">Price</th>
+                    <th style="width:18%">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="cartTbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="3"><b>Total</b></td>
+                    <td><b id="cartTotal">₹0</b></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="row" style="margin-top:12px">
+              <button id="payNowBtn" class="btn primary" style="flex:1">Pay Now (QR)</button>
+              <button id="printBillBtn" class="btn" style="flex:1">Print Bill</button>
+            </div>
+            <div class="note">
+              Print Bill will save an order for reports. QR is generic text only.
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="qrBackdrop" class="modal-backdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+        <div class="modal-head">
+          <div class="modal-title" id="qrTitle">Pay Now (QR)</div>
+          <div class="spacer"></div>
+          <button id="qrCloseBtn" class="btn small">Close</button>
+        </div>
+        <div class="modal-body">
+          <div class="qr-wrap">
+            <div id="qrTarget"></div>
+          </div>
+          <div class="note mono" id="qrText"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/vendor/qrcode.min.js"></script>
+    <script src="./assets/app.js"></script>
+    <script src="./assets/pos.js"></script>
+  </body>
+</html>
+

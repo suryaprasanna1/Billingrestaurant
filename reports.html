@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant POS - Reports</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">₹</div>
+          <div>
+            <div>Restaurant POS</div>
+            <div class="muted" style="font-size:12px">Monthly sales report</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="./index.html">POS</a>
+          <a href="./menu.html">Manage Menu</a>
+          <a class="active" href="./reports.html">Reports</a>
+        </nav>
+      </header>
+
+      <main style="margin-top:16px">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Monthly Sales Report</div>
+              <div class="panel-sub">Based on orders saved when you print bills</div>
+            </div>
+            <div class="row">
+              <select id="monthSelect" class="select"></select>
+              <select id="yearSelect" class="select"></select>
+              <button id="printReportBtn" class="btn">Print</button>
+              <button id="downloadCsvBtn" class="btn">Download CSV</button>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="kpi">
+              <div class="tile">
+                <div class="label">Total revenue</div>
+                <div id="kpiRevenue" class="value">₹0</div>
+              </div>
+              <div class="tile">
+                <div class="label">Orders</div>
+                <div id="kpiOrders" class="value">0</div>
+              </div>
+              <div class="tile">
+                <div class="label">Items sold</div>
+                <div id="kpiItems" class="value">0</div>
+              </div>
+            </div>
+
+            <div style="height: 14px"></div>
+            <div style="overflow:auto">
+              <table class="table" aria-label="Item-wise sales">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="reportTbody"></tbody>
+              </table>
+            </div>
+
+            <div class="note">
+              If reports are empty, go to POS and use <b>Print Bill</b> to save orders first.
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./assets/app.js"></script>
+    <script src="./assets/reports.js"></script>
+  </body>
+</html>
+

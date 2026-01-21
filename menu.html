@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurant POS - Manage Menu</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">₹</div>
+          <div>
+            <div>Restaurant POS</div>
+            <div class="muted" style="font-size:12px">Manage menu (CRUD)</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a href="./index.html">POS</a>
+          <a class="active" href="./menu.html">Manage Menu</a>
+          <a href="./reports.html">Reports</a>
+        </nav>
+      </header>
+
+      <main class="grid">
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Add / Edit Item</div>
+              <div class="panel-sub">Name, price, image (stored offline)</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <form id="menuForm">
+              <input type="hidden" id="itemId" />
+
+              <div class="row">
+                <div style="flex:1; min-width: 220px">
+                  <label class="muted" style="font-size:12px">Item name</label>
+                  <input id="itemName" class="input" placeholder="e.g., Idly" required />
+                </div>
+                <div style="width: 180px; min-width: 160px">
+                  <label class="muted" style="font-size:12px">Price (₹)</label>
+                  <input id="itemPrice" class="input" type="number" min="0" step="1" placeholder="e.g., 20" required />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:10px">
+                <div style="flex:1; min-width: 220px">
+                  <label class="muted" style="font-size:12px">Image (optional)</label>
+                  <input id="itemImage" class="input" type="file" accept="image/*" />
+                  <div class="note">If no image is uploaded, a generated placeholder will be used.</div>
+                </div>
+                <div style="width: 200px">
+                  <label class="muted" style="font-size:12px">Preview</label>
+                  <img id="imagePreview" class="card-img" alt="Preview" style="height:110px; border-radius:14px; border:1px solid var(--line)" />
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:12px">
+                <button class="btn primary" type="submit">Save Item</button>
+                <button id="cancelEditBtn" class="btn" type="button">Cancel</button>
+                <div class="spacer"></div>
+                <button id="resetMenuBtn" class="btn danger" type="button" title="Reset menu to defaults">Reset to Defaults</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Current Menu</div>
+              <div id="menuCount" class="panel-sub">0 items</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <input id="menuSearch" class="input" placeholder="Search items" />
+            <div style="height: 10px"></div>
+            <div style="overflow:auto; max-height: 68vh">
+              <table class="table" aria-label="Menu items">
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th style="width:160px">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="menuTbody"></tbody>
+              </table>
+            </div>
+            <div class="note">
+              Deleting an item will remove it from POS. Orders already saved remain unchanged.
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="./assets/app.js"></script>
+    <script src="./assets/menu.js"></script>
+  </body>
+</html>
+
